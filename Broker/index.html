@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meerut Broker — Broker Login</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <style>
+    .login-shell {
+      min-height: 100vh;
+      display: flex;
+    }
+    .login-hero {
+      flex: 0 0 44%;
+      background: linear-gradient(135deg, var(--color-navy) 0%, var(--color-primary-dark) 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .login-hero::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(255,255,255,.08), transparent 50%);
+      pointer-events: none;
+    }
+    .login-hero-brand {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 32px;
+    }
+    .login-hero-brand-icon {
+      width: 44px; height: 44px;
+      background: rgba(255,255,255,.15);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 20px;
+    }
+    .login-hero-brand-name { font-size: 18px; font-weight: 700; }
+    .login-hero-brand-sub { font-size: 11px; opacity: .7; }
+    .login-hero-title {
+      font-size: 32px; line-height: 1.2;
+      font-weight: 800; margin: 0 0 12px;
+    }
+    .login-hero-desc {
+      font-size: 14px; opacity: .85;
+      max-width: 380px; line-height: 1.6;
+    }
+    .login-form-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+    }
+    .login-step { display: none; }
+    .login-step.active { display: block; }
+    .login-card h1 {
+      font-size: 22px; font-weight: 800;
+      margin: 0 0 6px; color: var(--color-navy);
+    }
+    .login-card p.subtitle {
+      font-size: 13px; color: var(--color-text-muted);
+      margin: 0 0 20px;
+    }
+    .pin-inputs {
+      display: flex; gap: 8px;
+      margin: 8px 0 4px;
+    }
+    .pin-box {
+      flex: 1;
+      height: 52px;
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      background: #fff;
+      color: var(--color-navy);
+    }
+    .pin-box:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-primary-soft);
+    }
+    .pin-actions {
+      display: flex; align-items: center; justify-content: space-between;
+      margin: 8px 0 16px;
+    }
+    .link-btn {
+      background: none; border: none;
+      color: var(--color-primary); font-weight: 600;
+      padding: 4px 0; font-size: 13px;
+      cursor: pointer;
+    }
+    .login-error {
+      color: var(--color-danger);
+      font-size: 13px;
+      margin: 8px 0;
+      min-height: 18px;
+    }
+    .login-info {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--color-primary-soft);
+      padding: 12px;
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+    .login-info-avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--color-primary);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px;
+    }
+    .login-info-name { font-weight: 600; font-size: 14px; }
+    .login-info-id { font-size: 12px; color: var(--color-text-muted); }
+    .login-footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="login-shell">
+    <div class="login-hero">
+      <div class="login-hero-brand">
+        <div class="login-hero-brand-icon">M</div>
+        <div>
+          <div class="login-hero-brand-name">Meerut Broker</div>
+          <div class="login-hero-brand-sub">Broker Portal</div>
+        </div>
+      </div>
+      <h1 class="login-hero-title">Manage your properties, inquiries, and plan — all in one place.</h1>
+      <p class="login-hero-desc">
+        Sign in with your Broker ID and PIN to access your dedicated broker workspace.
+        New brokers are created by the Meerut Broker admin team.
+      </p>
+    </div>
+    <div class="login-form-area">
+      <div class="login-card">
+        <!-- STEP 1: BROKER ID -->
+        <div class="login-step active" id="step-id">
+          <h1>Broker Login</h1>
+          <p class="subtitle">Enter your Broker ID or registered name to continue.</p>
+          <div class="field">
+            <label for="broker-input">Broker ID or Name</label>
+            <input id="broker-input" class="input" type="text" placeholder="e.g. MB1001 or Rajesh Sharma" autocomplete="off" />
+          </div>
+          <div class="login-error" id="id-error"></div>
+          <button class="btn btn-primary" style="width:100%" id="btn-continue">Continue</button>
+          <div class="login-footer">
+            Brokers are created by the Meerut Broker admin team. Contact the admin if you don't have a Broker ID.
+          </div>
+        </div>
+
+        <!-- STEP 2: PIN -->
+        <div class="login-step" id="step-pin">
+          <h1>Enter your PIN</h1>
+          <p class="subtitle">Enter the 4-digit PIN assigned by the admin.</p>
+          <div class="login-info">
+            <div class="login-info-avatar" id="info-avatar">B</div>
+            <div>
+              <div class="login-info-name" id="info-name">Broker Name</div>
+              <div class="login-info-id" id="info-id">MB0000</div>
+            </div>
+          </div>
+          <label style="font-size:12px;color:var(--color-text-muted);font-weight:600;display:block;margin-bottom:4px;">
+            4-Digit PIN
+          </label>
+          <div class="pin-inputs" id="pin-inputs">
+            <input class="pin-box" type="password" inputmode="numeric" maxlength="1" />
+            <input class="pin-box" type="password" inputmode="numeric" maxlength="1" />
+            <input class="pin-box" type="password" inputmode="numeric" maxlength="1" />
+            <input class="pin-box" type="password" inputmode="numeric" maxlength="1" />
+          </div>
+          <div class="pin-actions">
+            <button class="link-btn" id="btn-toggle-pin" type="button">Show PIN</button>
+            <button class="link-btn" id="btn-back" type="button">← Change Broker</button>
+          </div>
+          <div class="login-error" id="pin-error"></div>
+          <button class="btn btn-primary" style="width:100%" id="btn-login">Sign In</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { lookupBroker, loginWithPin, redirectIfAuthenticated } from "./assets/js/auth.js";
+    import { $, $$, toast, initials } from "./assets/js/common.js";
+
+    // If already signed in, go straight to dashboard.
+    redirectIfAuthenticated();
+
+    let currentBroker = null;
+
+    // ---- Step 1: broker lookup ----
+    $("#btn-continue").addEventListener("click", async () => {
+      const id = $("#broker-input").value.trim();
+      $("#id-error").textContent = "";
+      if (!id) {
+        $("#id-error").textContent = "Please enter your Broker ID or name.";
+        return;
+      }
+      const btn = $("#btn-continue");
+      btn.disabled = true;
+      btn.textContent = "Searching…";
+      try {
+        const broker = await lookupBroker(id);
+        if (!broker) {
+          $("#id-error").textContent = "No broker found with that ID or name.";
+          return;
+        }
+        if (!broker.isActive) {
+          $("#id-error").textContent = "This broker account is inactive. Contact the admin.";
+          return;
+        }
+        currentBroker = broker;
+        $("#info-name").textContent = broker.name || "Broker";
+        $("#info-id").textContent = broker.brokerId;
+        $("#info-avatar").textContent = initials(broker.name);
+        $("#step-id").classList.remove("active");
+        $("#step-pin").classList.add("active");
+        $("#pin-inputs").querySelector(".pin-box").focus();
+      } catch (err) {
+        $("#id-error").textContent = "Could not reach the server. Try again.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Continue";
+      }
+    });
+
+    // Enter key on step 1
+    $("#broker-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") $("#btn-continue").click();
+    });
+
+    // ---- Step 2: PIN input behaviour ----
+    const pinBoxes = $$("#pin-inputs .pin-box");
+    pinBoxes.forEach((box, i) => {
+      box.addEventListener("input", () => {
+        box.value = box.value.replace(/\D/g, "").slice(0, 1);
+        if (box.value && i < pinBoxes.length - 1) pinBoxes[i + 1].focus();
+      });
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !box.value && i > 0) pinBoxes[i - 1].focus();
+        if (e.key === "Enter") $("#btn-login").click();
+      });
+      box.addEventListener("paste", (e) => {
+        const text = (e.clipboardData || window.clipboardData).getData("text").replace(/\D/g, "");
+        if (!text) return;
+        e.preventDefault();
+        for (let j = 0; j < pinBoxes.length && j < text.length; j++) {
+          pinBoxes[j].value = text[j];
+        }
+        const nextEmpty = pinBoxes.findIndex((b) => !b.value);
+        if (nextEmpty >= 0) pinBoxes[nextEmpty].focus();
+        else pinBoxes[pinBoxes.length - 1].focus();
+      });
+    });
+
+    $("#btn-toggle-pin").addEventListener("click", () => {
+      const boxes = $$("#pin-inputs .pin-box");
+      const isPassword = boxes[0].type === "password";
+      boxes.forEach((b) => (b.type = isPassword ? "text" : "password"));
+      $("#btn-toggle-pin").textContent = isPassword ? "Hide PIN" : "Show PIN";
+    });
+
+    $("#btn-back").addEventListener("click", () => {
+      $("#step-pin").classList.remove("active");
+      $("#step-id").classList.add("active");
+      pinBoxes.forEach((b) => (b.value = ""));
+      $("#pin-error").textContent = "";
+      currentBroker = null;
+    });
+
+    $("#btn-login").addEventListener("click", async () => {
+      const pin = pinBoxes.map((b) => b.value).join("");
+      $("#pin-error").textContent = "";
+      if (pin.length !== 4) {
+        $("#pin-error").textContent = "Please enter all 4 digits.";
+        return;
+      }
+      if (!currentBroker) {
+        $("#pin-error").textContent = "Session lost. Go back and try again.";
+        return;
+      }
+      const btn = $("#btn-login");
+      btn.disabled = true;
+      btn.textContent = "Signing in…";
+      const result = await loginWithPin(currentBroker.brokerId, pin);
+      if (!result.ok) {
+        $("#pin-error").textContent = result.message || "Login failed.";
+        btn.disabled = false;
+        btn.textContent = "Sign In";
+        pinBoxes.forEach((b) => (b.value = ""));
+        pinBoxes[0].focus();
+        return;
+      }
+      // Successful — Firebase Auth is now signed in.
+      window.location.href = "dashboard.html";
+    });
+  </script>
+</body>
+</html>
