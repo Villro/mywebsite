@@ -1,0 +1,41 @@
+/* ---------- Small laptop ---------- */
+@media (max-width: 1100px) {
+  .sidebar { width: 220px; }
+  .main { margin-left: 220px; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .sidebar { width: 200px; }
+  .main { margin-left: 200px; }
+  .page-content { padding: var(--space-4); }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: 260px;
+    transition: transform 0.25s ease;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; }
+  .topbar { padding: var(--space-3) var(--space-4); }
+  .topbar-title { font-size: 16px; }
+  .topbar-user .user-info { display: none; }
+  .page-content { padding: var(--space-3); }
+}
+
+/* ---------- Login page ---------- */
+@media (max-width: 720px) {
+  .login-shell {
+    flex-direction: column;
+  }
+  .login-hero {
+    min-height: 180px;
+    padding: var(--space-5);
+  }
+  .login-form-area {
+    padding: var(--space-5) var(--space-4);
+  }
+}
