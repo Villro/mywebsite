@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — Meerut Broker</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">
+    import { requireAuth, fetchMyBrokerRecord, logout } from "./assets/js/auth.js";
+    import { $, renderChrome, showLoader } from "./assets/js/common.js";
+
+    requireAuth().then(async () => {
+      const broker = await fetchMyBrokerRecord();
+      if (!broker) {
+        // Auth is on but broker record not found — session is invalid.
+        logout();
+        return;
+      }
+      renderChrome("dashboard", broker);
+      const main = $(".main");
+      main.appendChild(
+        Object.assign(document.createElement("div"), {
+          className: "page-content",
+          innerHTML: `<div class="card"><p>Dashboard coming in the next update. Welcome, ${broker.name || broker.brokerId}.</p></div>`,
+        })
+      );
+      $("#btn-logout").addEventListener("click", logout);
+    });
+  </script>
+</body>
+</html>
