@@ -5,6 +5,7 @@ import { getDatabase } from "https://www.gstatic.com/firebasejs/10.13.0/firebase
 import { getStorage } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-storage.js";
 import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.13.0/firebase-functions.js";
 
+
 const firebaseConfig = {
   apiKey: "AIzaSyCPGCctXZmnBwp2mTUqyCvluk0vHtwGE58",
   authDomain: "villroconnection.firebaseapp.com",
@@ -22,8 +23,11 @@ export const db = getDatabase(app);
 export const storage = getStorage(app);
 export const functions = getFunctions(app, "us-central1"); // adjust if your functions region differs
 export { httpsCallable };
+export const callLookupBroker =
+  httpsCallable(functions, "lookupBroker");
 
 // Centralized callable endpoints — referenced from auth.js and other modules.
 export const callCreateBrokerAuth = httpsCallable(functions, "createBrokerAuth");
 export const callAdminSetBrokerPin = httpsCallable(functions, "adminSetBrokerPin");
 export const callVerifyBrokerPin = httpsCallable(functions, "verifyBrokerPin");
+export const callLookupBroker = httpsCallable(functions, "lookupBroker");
