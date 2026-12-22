@@ -28,33 +28,31 @@ import {
  * Returns { brokerId, name, isActive } or null.
  */
 export async function lookupBroker(identifier) {
-  const id = (identifier || "").trim();
+  const id = String(identifier || "").trim();
 
   if (!id) {
+    throw new Error("Please enter Broker ID or name.");
+  }
+
+  console.log("[LOGIN] Sending broker identifier:", id);
+
+  const result = await callLookupBroker({
+    identifier: id
+  });
+
+  console.log("[LOGIN] Cloud Function response:", result.data);
+
+  const data = result.data || {};
+
+  if (!data.found) {
     return null;
   }
 
-  try {
-    const result = await callLookupBroker({
-      identifier: id
-    });
-
-    const data = result.data || {};
-
-    if (!data.found) {
-      return null;
-    }
-
-    return {
-      brokerId: data.brokerId,
-      name: data.name || "",
-      isActive: data.isActive === true
-    };
-
-  } catch (err) {
-    console.error("Broker lookup error:", err);
-    throw err;
-  }
+  return {
+    brokerId: data.brokerId,
+    name: data.name || "",
+    isActive: data.isActive === true
+  };
 }
 
 // --------------------------------------------------
