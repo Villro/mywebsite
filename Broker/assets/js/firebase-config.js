@@ -23,8 +23,7 @@ export const db = getDatabase(app);
 export const storage = getStorage(app);
 export const functions = getFunctions(app, "us-central1"); // adjust if your functions region differs
 export { httpsCallable };
-export const callLookupBroker =
-  httpsCallable(functions, "lookupBroker");
+
 
 // Centralized callable endpoints — referenced from auth.js and other modules.
 export const callCreateBrokerAuth = httpsCallable(functions, "createBrokerAuth");
