@@ -27,33 +27,46 @@ import {
  * Look up broker by Broker ID or exact name.
  * Returns { brokerId, name, isActive } or null.
  */
+
 export async function lookupBroker(identifier) {
-  const id = String(identifier || "").trim();
+  console.log("[LOOKUP] Original identifier:", identifier);
+  console.log("[LOOKUP] Identifier type:", typeof identifier);
+
+  const id = String(identifier ?? "").trim();
+
+  console.log("[LOOKUP] Clean identifier:", JSON.stringify(id));
 
   if (!id) {
-    throw new Error("Please enter Broker ID or name.");
+    throw new Error("Broker ID or name is empty before sending.");
   }
 
-  console.log("[LOGIN] Sending broker identifier:", id);
+  try {
+    const payload = { identifier: id };
 
-  const result = await callLookupBroker({
-    identifier: id
-  });
+    console.log("[LOOKUP] Sending payload:", payload);
 
-  console.log("[LOGIN] Cloud Function response:", result.data);
+    const result = await callLookupBroker(payload);
 
-  const data = result.data || {};
+    console.log("[LOOKUP] Firebase response:", result.data);
 
-  if (!data.found) {
-    return null;
+    const data = result.data || {};
+
+    if (!data.found) {
+      return null;
+    }
+
+    return {
+      brokerId: data.brokerId,
+      name: data.name || "",
+      isActive: data.isActive === true
+    };
+  } catch (error) {
+    console.error("[LOOKUP] Firebase error code:", error.code);
+    console.error("[LOOKUP] Firebase error message:", error.message);
+    throw error;
   }
-
-  return {
-    brokerId: data.brokerId,
-    name: data.name || "",
-    isActive: data.isActive === true
-  };
 }
+
 
 // --------------------------------------------------
 // STEP 2: PIN VERIFICATION + SIGN IN
